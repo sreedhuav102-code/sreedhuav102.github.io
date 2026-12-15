@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sreedhu A V | Portfolio</title>
+  <meta name="description" content="Portfolio of Sreedhu A V, MBA student and aspiring HR professional.">
+  <style>
+    :root {
+      --navy: #07162f;
+      --blue: #0d2a57;
+      --card: #112f61;
+      --text: #eef6ff;
+      --muted: #a9c5e7;
+      --accent: #86c9ff;
+      --line: #28518a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 22, 47, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner, main { width: min(920px, calc(100% - 32px)); margin: auto; }
+    .nav-inner { display: flex; align-items: center; gap: 24px; min-height: 62px; }
+    .brand { font-weight: 800; white-space: nowrap; }
+    .links { display: flex; gap: 18px; overflow-x: auto; padding: 8px 0; }
+    .links a { text-decoration: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .links a:hover { color: var(--accent); }
+    section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 44px;
+      align-items: center;
+      min-height: 560px;
+    }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; }
+    h1, h2, h3 { line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(44px, 8vw, 76px); margin: 10px 0 12px; }
+    h2 { font-size: clamp(30px, 5vw, 42px); margin: 8px 0 12px; }
+    h3 { font-size: 19px; }
+    .subtitle { color: var(--accent); font-size: 20px; margin: 0 0 12px; }
+    .tagline { color: var(--muted); max-width: 620px; }
+    .status {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 13px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .status::before { content: ""; width: 8px; height: 8px; background: #72e1aa; border-radius: 50%; }
+    .buttons { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .button { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; font-weight: 700; }
+    .button.primary { background: var(--accent); color: var(--navy); }
+    .portrait {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 5;
+      max-width: 300px;
+      width: 100%;
+      justify-self: center;
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #163d78, #091a38);
+      font-size: 78px;
+      font-weight: 800;
+      letter-spacing: -5px;
+    }
+    .facts, .projects, .skills, .certs { display: grid; gap: 14px; }
+    .facts { grid-template-columns: repeat(4, 1fr); margin-top: 30px; }
+    .fact, .card, .skill, .cert { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .fact small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .fact b { font-size: 17px; }
+    .lead { color: var(--muted); max-width: 650px; margin-bottom: 24px; }
+    .stats { display: flex; gap: 44px; margin-top: 24px; }
+    .stat b { display: block; color: var(--accent); font-size: 38px; line-height: 1; }
+    .stat span { color: var(--muted); }
+    .timeline { list-style: none; border-left: 2px solid var(--line); margin: 8px 0 0 7px; padding: 0; }
+    .timeline li { position: relative; padding: 0 0 24px 26px; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .timeline p { color: var(--muted); margin: 5px 0 0; }
+    .projects { grid-template-columns: repeat(2, 1fr); }
+    .projects .card.featured { grid-column: 1 / -1; border-color: var(--accent); }
+    .kind { color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+    .card p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { background: #1a427e; border-radius: 999px; padding: 3px 9px; font-size: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tabs button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .tabs button.active { background: var(--accent); color: var(--navy); border-color: var(--accent); font-weight: 700; }
+    .skills { grid-template-columns: repeat(3, 1fr); }
+    .skill b { display: block; }
+    .skill span { color: var(--muted); font-size: 13px; }
+    .certs { grid-template-columns: repeat(2, 1fr); }
+    .cert ul { color: var(--muted); margin: 8px 0 0; padding-left: 18px; }
+    .education { margin: 0; padding: 0; list-style: none; }
+    .education li { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding: 16px 0; }
+    .education li:last-child { border-bottom: 1px solid var(--line); }
+    .education span { color: var(--accent); white-space: nowrap; }
+    .contact-grid { display: grid; gap: 10px; max-width: 650px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+    .contact-item small { width: 85px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 700px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 0; padding: 10px 0; }
+      .links { width: 100%; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .portrait { order: -1; max-width: 220px; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .projects, .skills, .certs { grid-template-columns: 1fr; }
+      .projects .card.featured { grid-column: auto; }
+      .education li { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Sreedhu A V</div>
+      <div class="links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <span class="status">Open to HR management internships</span>
+        <h1>Sreedhu A V</h1>
+        <p class="subtitle">MBA student | Aspiring HR professional</p>
+        <p class="tagline">Turning business research and data into better people decisions. MBA at Lovely Professional University, 2026-2028.</p>
+        <div class="buttons"><a class="button primary" href="#projects">View projects</a><a class="button" href="#contact">Get in touch</a></div>
+        <div class="facts">
+          <div class="fact"><small>Now</small><b>MBA, LPU</b></div>
+          <div class="fact"><small>Before</small><b>BBA</b></div>
+          <div class="fact"><small>Focus</small><b>HR Management</b></div>
+          <div class="fact"><small>Courses</small><b>19</b></div>
+        </div>
+      </div>
+      <div class="portrait" aria-label="Sreedhu A V">SA</div>
+    </section>
+
+    <section id="about">
+      <div class="eyebrow">Background</div>
+      <h2>About me</h2>
+      <p>I am an MBA student (2026-2028) at Lovely Professional University with a BBA background and a strong interest in Human Resource Management.</p>
+      <p class="lead">My academic projects in business research, data analysis and project management have built my skills in understanding people-related business problems and supporting decisions with data. I use MS Excel, basic Python and AI tools, and I am looking for an HR internship in recruitment, employee engagement or HR operations.</p>
+      <div class="stats"><div class="stat"><b>4</b><span>Academic projects</span></div><div class="stat"><b>19</b><span>Certifications</span></div><div class="stat"><b>2</b><span>Degrees</span></div></div>
+    </section>
+
+    <section id="journey">
+      <div class="eyebrow">Career pathway</div>
+      <h2>My journey</h2>
+      <ol class="timeline">
+        <li><time>2023</time><h3>BBA begins at Kannur University</h3><p>Built a foundation in business administration, research and financial analysis.</p></li>
+        <li><time>2023-2026</time><h3>Projects and volunteering</h3><p>Completed work in financial analysis, statistics, branding and market research.</p></li>
+        <li><time>Ongoing</time><h3>Project management, data and AI courses</h3><p>Completed certifications in portfolio management, Excel analytics and AI for work and careers.</p></li>
+        <li><time>2026</time><h3>MBA at Lovely Professional University</h3><p>Moving towards a career in HR management.</p></li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <div class="eyebrow">Practical case studies</div>
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card featured"><span class="kind">Financial analysis</span><h3>Evolution of Financing Strategy: Bajaj Auto Limited</h3><p>A five-year analysis of Bajaj Auto's financial performance and financing strategy.</p><div class="chips"><span class="chip">Financial analysis</span><span class="chip">Financing strategy</span></div></article>
+        <article class="card"><span class="kind">Statistical analysis</span><h3>Claims Settlement and Premium Income Growth</h3><p>Correlation and regression analysis for selected public and private life insurers in India.</p><div class="chips"><span class="chip">Correlation</span><span class="chip">Regression</span><span class="chip">Data analysis</span></div></article>
+        <article class="card"><span class="kind">Branding</span><h3>Nuve, a perfume brand concept</h3><p>A brand positioning, product identity and marketing strategy concept.</p><div class="chips"><span class="chip">Brand positioning</span><span class="chip">Marketing strategy</span></div></article>
+        <article class="card"><span class="kind">Market research</span><h3>Students' Preference Towards Professional Courses</h3><p>A study of the factors that influence students when choosing a professional course.</p><div class="chips"><span class="chip">Business research</span><span class="chip">Survey analysis</span></div></article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Skills</h2>
+      <div class="tabs" id="tabs"><button class="active" data-filter="all">All</button><button data-filter="technical">Technical</button><button data-filter="business">Business</button><button data-filter="professional">Professional</button></div>
+      <div class="skills" id="skillgrid"></div>
+    </section>
+
+    <section id="certifications">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications</h2>
+      <div class="certs">
+        <article class="cert"><h3>Data and analytics</h3><ul><li>Excel for Data Analytics</li><li>The Data Warehouse Toolkit</li><li>AI in Spreadsheets</li></ul></article>
+        <article class="cert"><h3>Project management</h3><ul><li>Project Portfolio Management Foundations</li><li>Project Resource Management</li></ul></article>
+        <article class="cert"><h3>AI and technology</h3><ul><li>AI Literacy Essentials</li><li>AI for Productivity and Prompt Engineering</li><li>Agentic AI and Responsible AI</li><li>Modern Web App Development with React</li></ul></article>
+        <article class="cert"><h3>Security and business</h3><ul><li>Microsoft Security Essentials</li><li>AI-Powered Cybersecurity</li><li>Entrepreneurship and Innovation</li><li>Design Thinking and UX/UI Fundamentals</li></ul></article>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="eyebrow">Academic foundation</div>
+      <h2>Education</h2>
+      <ul class="education">
+        <li><div><strong>MBA</strong><br><span>Lovely Professional University</span></div><span>2026-2028</span></li>
+        <li><div><strong>BBA</strong><br><span>Kannur University, CGPA 6.08</span></div><span>2023-2026</span></li>
+        <li><div><strong>Higher Secondary</strong><br><span>GHSS Palikkunnu, 81%</span></div><span>Higher secondary</span></li>
+        <li><div><strong>SSLC</strong><br><span>GHSS Palikkunnu, 95%</span></div><span>SSLC</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <div class="eyebrow">Let's connect</div>
+      <h2>Contact</h2>
+      <p class="lead">I am open to HR management internships.</p>
+      <div class="contact-grid">
+        <div class="contact-item"><small>Email</small><a href="mailto:sreedhuav102@gmail.com">sreedhuav102@gmail.com</a></div>
+        <div class="contact-item"><small>Mobile</small><a href="tel:+918129297857">+91 8129297857</a></div>
+        <div class="contact-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/sreedhu-madhusoodanan-7b2104416" target="_blank" rel="noopener">Sreedhu A V on LinkedIn</a></div>
+      </div>
+    </section>
+    <footer>Sreedhu A V, MBA student, Lovely Professional University.</footer>
+  </main>
+  <script>
+    const skills = [
+      ["technical","MS Excel","Spreadsheets and data analysis"],["technical","Basic Python","Scripting for data work"],["technical","Data Analysis","Correlation and regression"],["technical","AI Tools","AI-assisted research"],["technical","Prompt Engineering","Reliable AI output"],
+      ["business","Business Research","Surveys and case studies"],["business","Financial Analysis","Multi-year company analysis"],["business","Project Management","Portfolio and resource management"],["business","Branding","Positioning and product identity"],
+      ["professional","Communication","Clear written and spoken"],["professional","Teamwork","Group projects"],["professional","Problem Solving","Structured analysis"],["professional","Time Management","Meeting deadlines"],["professional","Adaptability","Across subjects and tools"]
+    ];
+    const grid = document.getElementById("skillgrid");
+    function render(filter) {
+      grid.innerHTML = "";
+      skills.filter(s => filter === "all" || s[0] === filter).forEach(s => {
+        const card = document.createElement("div");
+        card.className = "skill";
+        card.innerHTML = "<b>" + s[1] + "</b><span>" + s[2] + "</span>";
+        grid.appendChild(card);
+      });
+    }
+    render("all");
+    document.querySelectorAll("#tabs button").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      render(button.dataset.filter);
+    }));
+  </script>
+</body>
+</html>
